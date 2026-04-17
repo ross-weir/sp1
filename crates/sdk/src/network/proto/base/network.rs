@@ -274,6 +274,37 @@ pub mod prover_network_client {
                 );
             self.inner.unary(req, path, codec).await
         }
+        /// Get a short-lived presigned URL to download a private request's stdin.
+        /// Only callable by the requester, executor, or (post-settlement) fulfiller.
+        pub async fn get_stdin_uri(
+            &mut self,
+            request: impl tonic::IntoRequest<
+                super::super::types::GetStdinUriRequest,
+            >,
+        ) -> std::result::Result<
+            tonic::Response<super::super::types::GetStdinUriResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/network.ProverNetwork/GetStdinUri",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("network.ProverNetwork", "GetStdinUri"),
+                );
+            self.inner.unary(req, path, codec).await
+        }
         /// Get the proof requests that meet the filter criteria.
         pub async fn get_filtered_proof_requests(
             &mut self,

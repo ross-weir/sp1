@@ -39,6 +39,9 @@ pub enum ArtifactType {
     Stdin = 2,
     /// A proof artifact.
     Proof = 3,
+    /// A private stdin artifact stored under the private-stdins/ prefix.
+    /// Only fetched via the authenticated GetStdinUri RPC.
+    PrivateStdin = 5,
 }
 impl ArtifactType {
     /// String value of the enum field names used in the ProtoBuf definition.
@@ -51,6 +54,7 @@ impl ArtifactType {
             Self::Program => "PROGRAM",
             Self::Stdin => "STDIN",
             Self::Proof => "PROOF",
+            Self::PrivateStdin => "PRIVATE_STDIN",
         }
     }
     /// Creates an enum from field names used in the ProtoBuf definition.
@@ -60,6 +64,7 @@ impl ArtifactType {
             "PROGRAM" => Some(Self::Program),
             "STDIN" => Some(Self::Stdin),
             "PROOF" => Some(Self::Proof),
+            "PRIVATE_STDIN" => Some(Self::PrivateStdin),
             _ => None,
         }
     }
