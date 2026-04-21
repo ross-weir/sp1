@@ -231,11 +231,9 @@ impl<F: PrimeField32> RiscvAir<F> {
         RiscvAirId::from(RiscvAirDiscriminants::from(self))
     }
 
-    pub fn machine() -> Machine<F, Self> {
-        use RiscvAirDiscriminants::*;
-
+    pub fn airs() -> [RiscvAir<F>; 66] {
         // The order of the chips is used to determine the order of trace generation.
-        let chips: Vec<Chip<F, RiscvAir<F>>> = [
+        [
             RiscvAir::Program(ProgramChip::default()),
             RiscvAir::Sha256Extend(ShaExtendChip::default()),
             RiscvAir::Sha256ExtendControl(ShaExtendControlChip::default()),
@@ -315,9 +313,12 @@ impl<F: PrimeField32> RiscvAir<F> {
             RiscvAir::ByteLookup(ByteChip::default()),
             RiscvAir::RangeLookup(RangeChip::default()),
         ]
-        .into_iter()
-        .map(Chip::new)
-        .collect::<Vec<_>>();
+    }
+
+    pub fn machine() -> Machine<F, Self> {
+        use RiscvAirDiscriminants::*;
+
+        let chips = Self::airs().into_iter().map(Chip::new).collect::<Vec<_>>();
 
         let chips_map = chips
             .iter()
